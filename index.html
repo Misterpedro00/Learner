@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LearningHub — Aprendizagem Inteligente e Repetição Espaçada</title>
+    <meta
+      name="description"
+      content="Plataforma de aprendizagem inteligente com repetição espaçada FSRS, recuperação ativa, Pomodoro e acompanhamento de desempenho."
+    />
+    <meta property="og:title" content="LearningHub — Aprendizagem Inteligente e Repetição Espaçada" />
+    <meta
+      property="og:description"
+      content="Organize matérias, crie flashcards, estude com FSRS e acompanhe sua retenção de longo prazo."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#080D12] text-[#F1F5F4] antialiased selection:bg-[#19C98B]/20 selection:text-[#19C98B]">
+    <div id="app-shell" class="min-h-screen flex flex-col">
+      <!-- Auth Bootloader -->
+      <div id="auth-loading" class="min-h-screen flex items-center justify-center px-6">
+        <div class="flex flex-col items-center gap-4 text-center">
+          <div class="w-10 h-10 rounded-xl border border-[#202B32] bg-[#0E151B] flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#19C98B] animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="font-serif text-lg text-[#F1F5F4] tracking-tight">LearningHub</p>
+          <p class="text-sm text-[#A8B3B0]">Preparando seu ambiente de estudo...</p>
+        </div>
+      </div>
+
+      <!-- Unauthenticated Landing / Sign-In Gate (rendered by client auth gate) -->
+      <div id="auth-gate" class="hidden min-h-screen"></div>
+
+      <!-- Authenticated Workspace Shell (HTMX-driven) -->
+      <div id="workspace-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+        <!-- Sidebar Navigation -->
+        <aside
+          id="app-sidebar"
+          class="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-[#202B32] bg-[#0B1117] flex flex-col justify-between"
+        >
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-3 mb-7">
+              <a
+                href="#dashboard"
+                hx-get="/app/dashboard"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="font-serif text-xl font-semibold tracking-tight text-[#F1F5F4] whitespace-nowrap shrink-0 flex items-center gap-2.5"
+              >
+                <span class="w-7 h-7 rounded-lg border border-[#19C98B]/40 bg-[#19C98B]/10 flex items-center justify-center text-[#19C98B]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                </span>
+                <span>LearningHub</span>
+              </a>
+              <button
+                type="button"
+                id="mobile-nav-toggle"
+                class="lg:hidden p-2 rounded-lg border border-[#202B32] text-[#A8B3B0] hover:text-[#F1F5F4]"
+                aria-label="Alternar menu"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+            </div>
+
+            <nav id="primary-nav" class="hidden lg:flex flex-col gap-1" aria-label="Navegação principal">
+              <button
+                type="button"
+                data-nav="dashboard"
+                hx-get="/app/dashboard"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                <span>Dashboard</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="study"
+                hx-get="/app/study"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 3 20 12 6 21 6 3" />
+                </svg>
+                <span>Sessão de Estudo</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="library"
+                hx-get="/app/subjects"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span>Matérias e Baralhos</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="create-cards"
+                hx-get="/app/cards/new"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+                <span>Criar e Importar</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="pomodoro"
+                hx-get="/app/pomodoro"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2 2" />
+                  <path d="M5 3 2 6" />
+                  <path d="m22 6-3-3" />
+                  <path d="M12 2v3" />
+                </svg>
+                <span>Pomodoro</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="history"
+                hx-get="/app/history"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M12 7v5l4 2" />
+                </svg>
+                <span>Histórico e Métricas</span>
+              </button>
+
+              <button
+                type="button"
+                data-nav="profile"
+                hx-get="/app/profile"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M20 21a8 8 0 0 0-16 0" />
+                </svg>
+                <span>Perfil e FSRS</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Compact Pomodoro Mini-Widget & User Footer -->
+          <div class="hidden lg:flex flex-col gap-3 p-4 border-t border-[#202B32]">
+            <div id="mini-pomodoro" class="hidden rounded-lg border border-[#202B32] bg-[#0E151B] px-3 py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="mini-pomo-phase" class="text-xs text-[#A8B3B0] truncate">Foco</span>
+                <span id="mini-pomo-time" class="font-mono text-sm font-medium text-[#19C98B] tabular-nums">25:00</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p id="sidebar-user-name" class="text-sm font-medium text-[#F1F5F4] truncate">Estudante</p>
+                <p id="sidebar-user-email" class="text-xs text-[#A8B3B0] truncate"></p>
+              </div>
+              <button
+                type="button"
+                id="logout-btn"
+                title="Sair da conta"
+                class="p-2 rounded-lg border border-[#202B32] text-[#A8B3B0] hover:text-[#F1F5F4] hover:border-[#2E3C45] transition-colors shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" x2="9" y1="12" y2="12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content Column -->
+        <div class="flex-1 min-w-0 flex flex-col">
+          <!-- Atmospheric Subtle Top Backdrop + Clean Top Header -->
+          <header class="border-b border-[#202B32] bg-[#080D12]/90 backdrop-blur-sm px-5 sm:px-8 py-4 flex items-center justify-between gap-6">
+            <div class="min-w-0">
+              <p id="header-kicker" class="text-xs text-[#A8B3B0] truncate">Workspace Pessoal</p>
+              <h1 id="header-title" class="font-serif text-xl sm:text-2xl font-semibold text-[#F1F5F4] tracking-tight truncate">
+                Visão Geral
+              </h1>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                hx-get="/app/cards/new"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                data-nav-trigger="create-cards"
+                class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#202B32] bg-[#0E151B] text-xs font-medium text-[#F1F5F4] hover:border-[#2E3C45] hover:bg-[#141E25] transition-colors whitespace-nowrap shrink-0"
+              >
+                <svg class="w-3.5 h-3.5 text-[#19C98B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+                <span>Novo Cartão</span>
+              </button>
+              <button
+                type="button"
+                hx-get="/app/study"
+                hx-target="#main-viewport"
+                hx-swap="innerHTML"
+                data-nav-trigger="study"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#19C98B] text-[#080D12] text-xs font-semibold hover:bg-[#18B6A4] transition-colors whitespace-nowrap shrink-0"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 3 20 12 6 21 6 3" />
+                </svg>
+                <span>Estudar Agora</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- HTMX Viewport -->
+          <main id="main-viewport" class="flex-1 px-5 sm:px-8 py-7 max-w-[1240px] w-full mx-auto">
+            <!-- Initialized by HTMX after Firebase Auth ready -->
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal / Toast Region -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

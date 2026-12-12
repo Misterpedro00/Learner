@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080D12;
+    color: #F1F5F4;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* LearningHub Outline Card & Surface Primitives */
+.lh-card {
+  background-color: #0E151B;
+  border: 1px solid #202B32;
+  border-radius: 0.75rem;
+}
+
+.lh-card-elevated {
+  background-color: #141E25;
+  border: 1px solid #202B32;
+  border-radius: 0.75rem;
+}
+
+.lh-atmosphere {
+  background-image:
+    radial-gradient(60% 45% at 85% 0%, rgba(25, 201, 139, 0.06) 0%, rgba(8, 13, 18, 0) 100%),
+    radial-gradient(45% 40% at 0% 15%, rgba(24, 182, 164, 0.04) 0%, rgba(8, 13, 18, 0) 100%);
+}
+
+/* Sidebar Navigation States */
+.nav-item {
+  color: #A8B3B0;
+  border: 1px solid transparent;
+}
+
+.nav-item:hover {
+  color: #F1F5F4;
+  background-color: #0E151B;
+}
+
+.nav-item.active {
+  color: #F1F5F4;
+  background-color: #141E25;
+  border-color: #202B32;
+}
+
+.nav-item.active svg {
+  color: #19C98B;
+}
+
+/* HTMX Loading Transition */
+.htmx-request #main-viewport,
+#main-viewport.htmx-swapping {
+  opacity: 0.7;
+  transition: opacity 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Form Input Focus Consistency */
+.lh-input {
+  background-color: #080D12;
+  border: 1px solid #202B32;
+  color: #F1F5F4;
+  border-radius: 0.5rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.lh-input::placeholder {
+  color: #6E7D7B;
+}
+
+.lh-input:focus {
+  outline: none;
+  border-color: #19C98B;
+  box-shadow: 0 0 0 2px rgba(25, 201, 139, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

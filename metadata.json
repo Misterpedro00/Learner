@@ -1,0 +1,6 @@
+{
+  "name": "LearningHub",
+  "description": "Plataforma de aprendizagem inteligente com repetição espaçada FSRS, recuperação ativa, Pomodoro e métricas adaptativas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
